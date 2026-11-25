@@ -40,7 +40,7 @@ export const SystemsChapter = () => {
       {gallery ? (
         /* overflow-clip (not hidden): the sticky frame must not be a scroll container, or focusing an off-screen
            card makes the browser scroll the frame itself (scrollLeft) instead of the window. */
-        <Pinned screens={SCREENS} stickyClassName="!overflow-clip">
+        <Pinned screens={SCREENS} stickyClassName="ch-systems-frame">
           {(progress, pinnedRef) => <Gallery progress={progress} pinnedRef={pinnedRef} />}
         </Pinned>
       ) : (

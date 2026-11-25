@@ -20,3 +20,12 @@
   font-size: 17px;
   margin-top: 12px;
 }
+
+/* On wide screens the fixed chapter rail sits at the frame's far end edge (x ≈ 20–95px). The card that is
+   partly clipped there fades out under it instead of colliding with the dots and label. */
+@media (min-width: 1360px) {
+  .ch-systems-frame {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 110px);
+            mask-image: linear-gradient(to right, transparent 0, #000 110px);
+  }
+}

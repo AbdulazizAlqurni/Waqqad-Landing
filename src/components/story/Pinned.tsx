@@ -20,6 +20,8 @@ const DONE = motionValue(1);
 
 /**
  * A pinned, scroll-scrubbed scene: a tall container with a sticky full-height frame inside it.
+ * The frame uses overflow-clip (not hidden) so it never becomes a scroll container: focusing an element that is
+ * translated out of the frame must not scroll the frame itself.
  * The frame stays on screen while the visitor scrolls `screens` viewport heights, and `progress`
  * follows that scroll. On phones the same pattern works (sticky is cheap and reliable); keep the
  * frame's content within 100svh minus the header.
@@ -36,7 +38,7 @@ export const Pinned = ({ screens = 3, className = '', stickyClassName = '', chil
       style={{ height: reduce ? 'auto' : `calc(${screens} * 100vh)` }}
     >
       <div
-        className={`${reduce ? 'relative' : 'sticky top-0'} flex h-[100vh] h-[100svh] w-full flex-col overflow-hidden ${stickyClassName}`}
+        className={`${reduce ? 'relative' : 'sticky top-0'} flex h-[100vh] h-[100svh] w-full flex-col overflow-clip ${stickyClassName}`}
         style={reduce ? { height: 'auto', minHeight: 'auto' } : undefined}
       >
         {children(reduce ? DONE : scrollYProgress, ref)}

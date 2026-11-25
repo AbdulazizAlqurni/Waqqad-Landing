@@ -27,6 +27,17 @@ async function newPage(opts = {}, reduced = false) {
 
 const scrollTo = (page, y) => page.evaluate((yy) => window.scrollTo({ top: yy, behavior: 'instant' }), y);
 const chapterTop = (page, id) => page.evaluate((i) => { const el = document.getElementById(i); return el ? el.getBoundingClientRect().top + window.scrollY : null; }, id);
+// Wait for a smooth scroll to finish: scrollY unchanged across two consecutive samples (max 5 s).
+const settle = async (page) => {
+  let last = -1, still = 0;
+  for (let i = 0; i < 34; i++) {
+    await page.waitForTimeout(150);
+    const y = await page.evaluate(() => window.scrollY);
+    still = Math.abs(y - last) < 1 ? still + 1 : 0;
+    last = y;
+    if (still >= 2 && i >= 3) break;
+  }
+};
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 // ---------- Desktop pass ----------
@@ -73,22 +84,22 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
     const link = page.locator(`header nav a[href="#${id}"]`).first();
     if (!(await link.count())) { check(`nav link ${label}`, false, 'missing'); continue; }
     await scrollTo(page, 0); await page.waitForTimeout(400);
-    await link.click(); await page.waitForTimeout(1200);
+    await link.click(); await settle(page);
     const rect = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id);
     check(`nav click ${label} lands on #${id}`, (await page.evaluate(() => location.hash)) === `#${id}` && rect <= 120 && rect >= -5, `top=${Math.round(rect)}`);
   }
   // Chapter rail
   const rail = page.locator('nav[aria-label="فصول القصة"] a');
   check('chapter rail has 8 links', (await rail.count()) === 8, `${await rail.count()}`);
-  if (await rail.count()) { await rail.nth(5).click(); await page.waitForTimeout(1200); check('rail click reaches #trust', (await page.evaluate(() => location.hash)) === '#trust'); }
+  if (await rail.count()) { await rail.nth(5).click(); await settle(page); check('rail click reaches #trust', (await page.evaluate(() => location.hash)) === '#trust'); }
   // CTA links
   const wa = await page.locator('a[href^="https://wa.me/966538493402"]').count();
   check('WhatsApp links present (≥4)', wa >= 4, `${wa}`);
   check('email link present', (await page.locator('a[href="mailto:info@waqqad.sa"]').count()) >= 1);
   const prod = await page.evaluate(() => [...document.querySelectorAll('a[href^="https://waqqad.sa/"]')].map((a) => a.getAttribute('href')));
   check('six product links to waqqad.sa', ['makoom', 'mosaed', 'hafez', 'oboor', 'miqdar', 'masar'].every((s) => prod.includes(`https://waqqad.sa/${s}`)), prod.filter((v, i, a) => a.indexOf(v) === i).join(' '));
-  // Keyboard: first tabs
-  await scrollTo(page, 0); await page.waitForTimeout(300);
+  // Keyboard: first tabs (fresh load, so the sequential-focus start point is the document start)
+  await page.goto(url, { waitUntil: 'networkidle' }); await page.waitForTimeout(600);
   await page.keyboard.press('Tab');
   const first = await page.evaluate(() => document.activeElement?.textContent?.trim());
   check('first Tab lands on the skip link', first === 'انتقل إلى المحتوى الرئيسي', first);
@@ -135,8 +146,8 @@ for (const w of [360, 375, 768, 1024, 1280]) {
     await menuBtn.click(); await page.waitForTimeout(300);
     await page.screenshot({ path: `${out}/mobile-menu.png` });
     check('mobile menu opens', (await page.locator('#mobile-menu').count()) === 1);
-    await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-    check('Escape closes the mobile menu', (await page.locator('#mobile-menu').count()) === 0);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(900);
+    check('Escape closes the mobile menu', (await page.locator('#mobile-menu').count()) === 0 && (await menuBtn.getAttribute('aria-expanded')) === 'false');
   }
   const total = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
   for (const id of CHAPTERS) {

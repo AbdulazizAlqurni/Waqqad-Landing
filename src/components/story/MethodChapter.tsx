@@ -223,7 +223,7 @@ const StepBlock = ({ step, index, lit, current, reduce, onEnter, showVignette }:
     <li
       ref={ref}
       aria-current={current ? 'step' : undefined}
-      className={`relative lg:flex lg:min-h-[72vh] lg:py-6 ${index === 0 ? 'lg:items-start' : 'lg:items-center'}`}
+      className={`relative lg:flex lg:py-6 ${reduce ? '' : 'lg:min-h-[72vh]'} ${index === 0 ? 'lg:items-start' : 'lg:items-center'}`}
     >
       <div className={`flex w-full items-start gap-4 lg:gap-6 ${COLOR_TRANSITION} ${lit ? 'text-white' : 'text-white/55'}`}>
         <span
