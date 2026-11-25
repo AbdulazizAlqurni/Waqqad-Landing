@@ -35,3 +35,12 @@ src/components/story/     one component per chapter + Chapter / Pinned / Chapter
 src/data/                 systems, clients, services and tech providers
 src/lib/                  chapters registry, contact, format, motion helpers
 ```
+
+## Binary assets
+
+Logos, icons and the CR certificate are binary files copied from the live-site repository. If a checkout is missing
+them (a text-only transfer), restore them with:
+
+```bash
+./scripts/import-assets.sh ../waqqad-est
+```
