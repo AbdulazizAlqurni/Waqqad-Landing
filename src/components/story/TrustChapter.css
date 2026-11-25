@@ -1,0 +1,26 @@
+/* Chapter 5 · trust. The 45° construction grid behind the client logos: the brand's picture of structure.
+   Hairlines at ±45°, Navy at ~5%, 48 px apart, on a pseudo-element that fades towards the edges so the
+   structure feels like it continues beneath the page and the logos read as "settled onto" it. */
+.ch-trust-grid {
+  position: relative;
+  isolation: isolate;
+}
+.ch-trust-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, hsl(var(--navy) / 0.06) 0, hsl(var(--navy) / 0.06) 1px, transparent 1px, transparent 48px),
+    repeating-linear-gradient(-45deg, hsl(var(--navy) / 0.06) 0, hsl(var(--navy) / 0.06) 1px, transparent 1px, transparent 48px);
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 55%, transparent 100%);
+}
+
+/* The big counts: Arabic-Indic numerals in IBM Plex Sans Arabic, tabular so they do not jitter while ticking. */
+.ch-trust-count {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
