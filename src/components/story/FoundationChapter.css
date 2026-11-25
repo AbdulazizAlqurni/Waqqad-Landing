@@ -1,0 +1,126 @@
+/* Chapter 2 · foundation. The pinned scene: the approved symbol on its construction grid, with the captions,
+   the teal rule and the beat list around it. Only the chapter's own classes live here (prefix .ch-foundation-). */
+
+.ch-foundation-scene {
+  /* The symbol's rendered width: capped by the viewport width and by what fits above the caption rows in one screen. */
+  --ch-f-w: max(150px, min(34vw, 420px, calc((100svh - var(--header-h) - 170px) / 1.75)));
+  /* The symbol's clear space (logo guidelines: the symbol on its own needs ½ x, x = the amber diamond's width,
+     42.19 % of the symbol's width). Nothing enters it: captions and the rule sit outside it. */
+  --ch-f-clear: calc(var(--ch-f-w) * 0.211);
+  /* Headroom above the symbol for the lit flame (it burns ~27 units above the symbol's box). */
+  --ch-f-flame: calc(var(--ch-f-w) * 0.36);
+  --ch-f-cap-size: 13px;
+  --ch-f-cap-row: 40px;
+}
+@media (max-width: 1023px) {
+  .ch-foundation-scene {
+    --ch-f-w: max(130px, min(50vw, calc((100svh - var(--header-h) - 350px) / 1.75)));
+    --ch-f-cap-size: 12.5px;
+    --ch-f-cap-row: 34px;
+  }
+  .ch-foundation-copy h2 { font-size: 26px; }
+  .ch-foundation-beats { gap: 10px; }
+  .ch-foundation-beat { font-size: 16px; }
+}
+
+/* ---- stage ---- */
+.ch-foundation-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  /* room on the start side for the teal rule, outside the symbol's clear space */
+  padding-inline-start: calc(var(--ch-f-clear) + 2px);
+  /* room above for the flame, and below for the two caption rows (outside the clear space) */
+  padding-top: var(--ch-f-flame);
+  padding-bottom: calc(var(--ch-f-clear) + var(--ch-f-cap-row) * 2);
+}
+.ch-foundation-grid {
+  position: absolute;
+  inset: -6% -8%;
+  width: 116%;
+  height: 112%;
+  color: hsl(var(--navy));
+  pointer-events: none;
+  /* the grid fades out away from the symbol so it never runs under the copy */
+  -webkit-mask-image: radial-gradient(circle calc(var(--ch-f-w) * 1.15) at var(--ch-f-cx, 50%) var(--ch-f-cy, 50%), #000 30%, transparent 100%);
+          mask-image: radial-gradient(circle calc(var(--ch-f-w) * 1.15) at var(--ch-f-cx, 50%) var(--ch-f-cy, 50%), #000 30%, transparent 100%);
+}
+.ch-foundation-grid path { transition: none; }
+.ch-foundation-holder { position: relative; width: var(--ch-f-w); }
+.ch-foundation-symbol svg.wq { display: block; width: 100%; height: auto; overflow: visible; }
+/* Before the timeline's first frame is applied the tiles and spark are hidden, so nothing flashes on mount. */
+.ch-foundation-symbol .wq-t { transform: scale(0); opacity: 0; }
+.ch-foundation-symbol .wq-s { transform: translateY(14.14px) scale(0); }
+.ch-foundation-symbol .wq-sf { fill: #0B1F3A; }
+
+/* Beat 2: the teal hairline at the symbol's start edge, drawn from the top. */
+.ch-foundation-rule {
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--ch-f-clear) - 2px);
+  width: 2px;
+  border-radius: 1px;
+  background: hsl(var(--teal));
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+/* Captions: tiny white pills under the tile columns, outside the clear space. */
+.ch-foundation-cap {
+  position: absolute;
+  top: calc(100% + var(--ch-f-clear));
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid hsl(var(--navy-100));
+  box-shadow: 0 1px 2px rgba(11, 31, 58, .05);
+  font-size: var(--ch-f-cap-size);
+  font-weight: 500;
+  line-height: 1.5;
+  color: hsl(var(--navy-700));
+  opacity: 0;
+}
+.ch-foundation-cap--2 { top: calc(100% + var(--ch-f-clear) + var(--ch-f-cap-row)); }
+.ch-foundation-cap-inner { display: inline-flex; align-items: center; gap: 6px; }
+.ch-foundation-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: hsl(var(--teal-50));
+  color: hsl(var(--navy));
+  font-size: calc(var(--ch-f-cap-size) - 1px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---- copy column: the beat list ---- */
+.ch-foundation-beats { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ch-foundation-beat {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: hsl(var(--navy-300));
+  transition: color .35s cubic-bezier(.16, 1, .3, 1), opacity .35s cubic-bezier(.16, 1, .3, 1);
+}
+.ch-foundation-beat.is-upcoming { opacity: .6; }
+.ch-foundation-beat.is-on { color: hsl(var(--navy)); opacity: 1; }
+.ch-foundation-beat-index { flex: none; min-width: 1.6em; font-size: 12px; font-weight: 500; color: hsl(var(--navy-500)); }
+@media (min-width: 1024px) {
+  .ch-foundation-beats { gap: 18px; }
+  .ch-foundation-beat { font-size: 20px; }
+}
+
+/* Narrow holders (phones, tablets): the outer captions hang outward from their tile's centre line, so the pills never touch.
+   Kept after the base caption rule so it wins at equal specificity. */
+@media (max-width: 1023px) {
+  .ch-foundation-cap--1 { translate: -100% 0; }
+  .ch-foundation-cap--3 { translate: 0 0; }
+}
