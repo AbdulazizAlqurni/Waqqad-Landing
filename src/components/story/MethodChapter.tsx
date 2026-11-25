@@ -90,6 +90,11 @@ export const MethodChapter = () => {
     const g = geoRef.current;
     return g.height > 0 ? clamp01((v * g.listHeight - g.top) / g.height) : 0;
   });
+  // A re-measure (resize, fonts ready) changes the track; nudge the transform so the fill follows without a scroll.
+  useEffect(() => {
+    scrollYProgress.set(scrollYProgress.get() + 1e-6);
+    scrollYProgress.set(scrollYProgress.get() - 1e-6);
+  }, [geo, scrollYProgress]);
 
   const { Scene } = VIGNETTES[active];
 

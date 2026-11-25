@@ -67,7 +67,7 @@ const collect = () => {
 const start = () => {
   collect();
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', collect);
+  window.addEventListener('resize', schedule);
   window.addEventListener('load', collect);
 };
 
@@ -77,7 +77,7 @@ const stop = () => {
   if (raf) cancelAnimationFrame(raf);
   raf = 0;
   window.removeEventListener('scroll', schedule);
-  window.removeEventListener('resize', collect);
+  window.removeEventListener('resize', schedule);
   window.removeEventListener('load', collect);
 };
 

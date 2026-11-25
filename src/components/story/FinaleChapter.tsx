@@ -53,10 +53,17 @@ export const FinaleChapter = () => {
       if (inView) relight = setTimeout(() => inView && kit.ignite(svg), SETTLE_MS + 40);
     };
     el.addEventListener('mouseleave', onLeave);
+    // A tap: the kit ignites, then settles 1.6 s later; relight after that while the panel is still on screen.
+    const onTouch = () => {
+      clearTimeout(relight);
+      if (inView) relight = setTimeout(() => inView && kit.ignite(svg), 1600 + SETTLE_MS + 40);
+    };
+    el.addEventListener('touchstart', onTouch, { passive: true });
 
     return () => {
       observer.disconnect();
       el.removeEventListener('mouseleave', onLeave);
+      el.removeEventListener('touchstart', onTouch);
       clearTimeout(relight);
       kit.settle(svg);
     };

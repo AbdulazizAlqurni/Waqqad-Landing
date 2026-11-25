@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useReduced } from '@/lib/motion';
 import './shell.css';
 
 /** The approved hero entrance lasts about 2.5 s; the cue waits for it. */
@@ -13,13 +14,19 @@ const FADE_AFTER_PX = 80;
  * is static and fully drawn (shell.css).
  */
 export const ScrollCue = ({ targetId }: { targetId: string }) => {
-  const [ready, setReady] = useState(false);
+  const reduce = useReduced();
+  // Under reduced motion the hero entrance does not play, so there is nothing to wait for.
+  const [ready, setReady] = useState(reduce);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    if (reduce) {
+      setReady(true);
+      return;
+    }
     const t = window.setTimeout(() => setReady(true), APPEAR_AFTER_MS);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [reduce]);
 
   useEffect(() => {
     let raf = 0;

@@ -174,6 +174,10 @@ export const Navigation = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="wq-btn-primary hidden !px-5 !py-3 !text-[15px] sm:inline-flex"
+              onClick={(e) => {
+                // Like the chapter links: a pointer click must not leave focus (and the auto-hide lock) on the button.
+                if (!e.currentTarget.matches(':focus-visible')) e.currentTarget.blur();
+              }}
             >
               تحدث معنا
             </a>

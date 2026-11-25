@@ -183,8 +183,12 @@ const Gallery = ({ progress, pinnedRef }: GalleryProps) => {
     [scrollYForCard],
   );
 
+  // Only keyboard-driven focus (:focus-visible) reveals the card. Pointer focus arrives on mousedown; scrolling then
+  // would move the track under the pointer before mouseup and lose the click on a partly clipped card.
   const onTrackFocus = (e: FocusEvent<HTMLUListElement>) => {
-    const li = (e.target as HTMLElement).closest<HTMLElement>('[data-card-index]');
+    const target = e.target as HTMLElement;
+    if (!target.matches(':focus-visible')) return;
+    const li = target.closest<HTMLElement>('[data-card-index]');
     if (li) revealCard(Number(li.dataset.cardIndex));
   };
 

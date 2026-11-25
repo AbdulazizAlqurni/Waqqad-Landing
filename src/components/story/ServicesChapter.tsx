@@ -25,12 +25,15 @@ export const ServicesChapter = () => (
 
       <ul aria-label="خدمات وقّاد" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map((s, i) => (
-          <Reveal as="li" key={s.title} delay={i * 0.06} className="wq-card wq-card-hover group p-7">
-            <span className="wq-icon-tile h-12 w-12">
-              <WqIcon name={s.icon} />
-            </span>
-            <h3 className="mt-5 text-[19px] font-semibold leading-[1.45] text-navy">{s.title}</h3>
-            <p className="mt-2 text-[15px] leading-[1.8] text-navy-500">{s.body}</p>
+          <Reveal as="li" key={s.title} delay={i * 0.06} className="h-full">
+            {/* The card is an inner element: Reveal leaves an inline transform on the li, which would beat the hover lift. */}
+            <div className="wq-card wq-card-hover group h-full p-7">
+              <span className="wq-icon-tile h-12 w-12">
+                <WqIcon name={s.icon} />
+              </span>
+              <h3 className="mt-5 text-[19px] font-semibold leading-[1.45] text-navy">{s.title}</h3>
+              <p className="mt-2 text-[15px] leading-[1.8] text-navy-500">{s.body}</p>
+            </div>
           </Reveal>
         ))}
       </ul>

@@ -6,7 +6,7 @@ import { Reveal } from '@/components/brand/Reveal';
 import { WqIcon } from '@/components/brand/WqIcon';
 import { CLIENTS } from '@/data/clients';
 import { SYSTEMS } from '@/data/systems';
-import { CR_CERTIFICATE_URL } from '@/lib/contact';
+import { CR_CERTIFICATE_URL, MOC_LOGO_URL } from '@/lib/contact';
 import { arabicDigits } from '@/lib/format';
 import { EASE_WQ, useReduced } from '@/lib/motion';
 import './TrustChapter.css';
@@ -119,7 +119,7 @@ export const TrustChapter = () => {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[52px] items-center gap-3 rounded-full border border-navy-100 bg-white py-2 pe-6 ps-3 text-[15px] font-medium text-navy transition-colors duration-200 ease-wq-out hover:border-navy-200 hover:bg-white"
               >
-                <img src="/moc-logo.png" alt="وزارة التجارة" width={96} height={36} loading="lazy" className="h-9 w-auto object-contain" />
+                <img src={MOC_LOGO_URL} alt="وزارة التجارة" width={96} height={36} loading="lazy" className="h-9 w-auto object-contain" />
                 <span>
                   موثّق في وزارة التجارة
                   <span className="sr-only"> (شهادة السجل التجاري، تُفتح في نافذة جديدة)</span>

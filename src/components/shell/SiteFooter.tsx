@@ -3,6 +3,7 @@ import { NAV_CHAPTERS } from '@/lib/chapters';
 import {
   CITY,
   CR_CERTIFICATE_URL,
+  MOC_LOGO_URL,
   EMAIL,
   LEGAL_NAME,
   LINKEDIN_URL,
@@ -95,7 +96,7 @@ export const SiteFooter = () => {
               className="mt-6 inline-flex items-center gap-3 rounded-xl bg-white px-4 py-3 transition-colors duration-200 hover:bg-mist"
               aria-label="موثّق في وزارة التجارة: عرض السجل التجاري"
             >
-              <img src="/moc-logo.png" alt="وزارة التجارة" width={96} height={36} className="h-9 w-auto" loading="lazy" />
+              <img src={MOC_LOGO_URL} alt="وزارة التجارة" width={96} height={36} className="h-9 w-auto" loading="lazy" />
               <span className="text-[13px] font-medium leading-tight text-navy">
                 موثّق في
                 <br />
