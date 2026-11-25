@@ -1,0 +1,30 @@
+{
+  "name": "waqqad-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "وقّاد · الصفحة الرئيسية: قصة تُقرأ بالتمرير (scroll storytelling landing page)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.26",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react-swc": "^3.11.0",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^5.4.19"
+  }
+}

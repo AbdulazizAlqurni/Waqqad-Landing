@@ -1,0 +1,112 @@
+/*!
+ * Waqqad hero — "The Spark" · v1.0.1
+ * Homepage hero for waqqad.sa. RTL first. Light theme by default; dark is optional (data-theme="dark").
+ * Brand rules: Navy leads, White/Mist breathe, Teal is functional, Amber lives ONLY in the logo spark.
+ * Requires IBM Plex Sans Arabic (400/500/600) and IBM Plex Sans (500/600), loaded by the site.
+ */
+
+.wq-hero {
+  /* tokens (override per site if needed) */
+  --wq-hero-navy: #0B1F3A;
+  --wq-hero-navy-700: #23395A;
+  --wq-hero-teal: #007C91;
+  --wq-hero-mist: #F3F5F8;
+  --wq-hero-white: #FFFFFF;
+  --wq-hero-ease: cubic-bezier(.16, 1, .3, 1);
+  --wq-hero-font: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --wq-hero-gutter: clamp(20px, 4.4vw, 72px);
+  --wq-hero-header-h: 92px;               /* height of the site header that overlaps the hero */
+  --wq-hero-min-h: 100svh;                /* the hero fills the first screen */
+  --wq-hero-symbol-w: min(30vw, 400px);
+
+  /* light theme (default) */
+  --wq-hero-bg: var(--wq-hero-white);
+  --wq-hero-fg: var(--wq-hero-navy);
+  --wq-hero-lead: var(--wq-hero-navy-700);
+  --wq-hero-eyebrow: var(--wq-hero-teal);
+  --wq-hero-grid: var(--wq-hero-navy);
+
+  position: relative;
+  isolation: isolate;
+  direction: rtl;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 100vh;                      /* fallback where svh is unsupported */
+  min-height: var(--wq-hero-min-h);
+  padding: calc(var(--wq-hero-header-h) + 28px) var(--wq-hero-gutter) 72px;
+  overflow: hidden;
+  background: var(--wq-hero-bg);
+  color: var(--wq-hero-fg);
+  font-family: var(--wq-hero-font);
+}
+.wq-hero[data-theme="dark"] {
+  --wq-hero-bg: var(--wq-hero-navy);
+  --wq-hero-fg: var(--wq-hero-white);
+  --wq-hero-lead: rgba(255, 255, 255, .8);
+  --wq-hero-eyebrow: rgba(255, 255, 255, .72);
+  --wq-hero-grid: var(--wq-hero-white);
+}
+
+/* ---- copy ---- */
+.wq-hero__copy { position: relative; z-index: 2; max-width: 620px; }
+.wq-hero__eyebrow { margin: 0; font-weight: 600; font-size: 17px; color: var(--wq-hero-eyebrow); }
+.wq-hero__title { margin: 14px 0 0; font-weight: 600; font-size: clamp(42px, 5.3vw, 86px); line-height: 1.16; text-wrap: balance; }
+.wq-hero__word { display: inline-block; }
+.wq-hero__lead { margin: 22px 0 0; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.85; max-width: 34em; color: var(--wq-hero-lead); }
+.wq-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.wq-hero__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 600 17px/1 var(--wq-hero-font); padding: 17px 28px; border-radius: 12px; border: 2px solid currentColor;
+  text-decoration: none; white-space: nowrap;
+  transition: background .25s var(--wq-hero-ease), color .25s var(--wq-hero-ease), border-color .25s var(--wq-hero-ease);
+}
+.wq-hero__btn--primary { background: var(--wq-hero-navy); color: var(--wq-hero-white); border-color: var(--wq-hero-navy); }
+.wq-hero__btn--primary:hover { background: var(--wq-hero-navy-700); border-color: var(--wq-hero-navy-700); }
+.wq-hero__btn--secondary { background: transparent; color: var(--wq-hero-navy); border-color: var(--wq-hero-navy); }
+.wq-hero__btn--secondary:hover { background: var(--wq-hero-mist); }
+.wq-hero[data-theme="dark"] .wq-hero__btn--primary { background: var(--wq-hero-white); color: var(--wq-hero-navy); border-color: var(--wq-hero-white); }
+.wq-hero[data-theme="dark"] .wq-hero__btn--secondary { color: var(--wq-hero-white); border-color: rgba(255, 255, 255, .55); }
+.wq-hero[data-theme="dark"] .wq-hero__btn--secondary:hover { background: transparent; border-color: var(--wq-hero-white); }
+.wq-hero__btn:focus-visible { outline: 3px solid var(--wq-hero-teal); outline-offset: 3px; }
+
+/* ---- stage: symbol + construction grid ---- */
+.wq-hero__stage { position: relative; height: min(68vh, 640px); display: grid; place-items: center; }
+.wq-hero__grid { position: absolute; inset: -40vh -40vw; width: calc(100% + 80vw); height: calc(100% + 80vh); pointer-events: none; z-index: 0; }
+.wq-hero__grid line { stroke: var(--wq-hero-grid); stroke-width: 1.2; }
+/* light: the grid fades out away from the symbol so it never sits behind the copy */
+.wq-hero:not([data-theme="dark"]) .wq-hero__grid {
+  -webkit-mask-image: radial-gradient(circle at var(--wq-cx, 50%) var(--wq-cy, 50%), #000 0, #000 18%, transparent 46%);
+          mask-image: radial-gradient(circle at var(--wq-cx, 50%) var(--wq-cy, 50%), #000 0, #000 18%, transparent 46%);
+}
+.wq-hero__symbol { position: relative; z-index: 1; width: var(--wq-hero-symbol-w); }
+.wq-hero__symbol svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---- entrance (classes are set by waqqad-hero.js) ---- */
+.wq-js .wq-hero:not(.is-ready) .wq-hero__reveal,
+.wq-js .wq-hero:not(.is-ready) .wq-hero__title,
+.wq-js .wq-hero:not(.is-ready) .wq-hero__symbol { opacity: 0; }
+/* failsafe: if the script never runs, show everything after 2.5 s */
+.wq-js .wq-hero:not(.is-ready) .wq-hero__reveal,
+.wq-js .wq-hero:not(.is-ready) .wq-hero__title,
+.wq-js .wq-hero:not(.is-ready) .wq-hero__symbol { animation: wq-hero-failsafe 0s 2.5s forwards; }
+@keyframes wq-hero-failsafe { to { opacity: 1; } }
+
+.wq-hero.is-animating .wq-hero__reveal { animation: wq-hero-rise .9s var(--wq-hero-ease) var(--wq-d, 0s) both; }
+.wq-hero.is-animating .wq-hero__word { animation: wq-hero-word 1s var(--wq-hero-ease) var(--wq-d, 0s) both; }
+@keyframes wq-hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes wq-hero-word { from { opacity: 0; transform: translateY(46px); filter: blur(14px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+/* ---- phone ---- */
+@media (max-width: 860px) {
+  .wq-hero { grid-template-columns: 1fr; gap: 8px; padding-top: calc(var(--wq-hero-header-h) + 4px); --wq-hero-header-h: 72px; --wq-hero-symbol-w: min(52vw, 36vh); }
+  .wq-hero__stage { grid-row: 1; height: 44vh; }
+  .wq-hero__copy { grid-row: 2; }
+}
+
+/* ---- reduced motion: a complete still frame, nothing moves ---- */
+@media (prefers-reduced-motion: reduce) {
+  .wq-js .wq-hero .wq-hero__reveal, .wq-js .wq-hero .wq-hero__title, .wq-js .wq-hero .wq-hero__symbol { opacity: 1; animation: none; }
+  .wq-hero .wq-hero__reveal, .wq-hero .wq-hero__word { animation: none !important; }
+}

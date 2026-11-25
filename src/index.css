@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Waqqad design system (visual identity v2.0).
+   Navy leads, White and Mist breathe, Teal is functional.
+   Amber lives ONLY inside the logo spark: it is never a UI colour, so it is not a token here.
+   Tokens are HSL triplets so Tailwind can add alpha. */
+
+@layer base {
+  :root {
+    --navy: 214 68% 13.5%;      /* #0B1F3A */
+    --navy-700: 216 44% 24.5%;  /* #23395A */
+    --navy-500: 216 20% 36.5%;  /* #4A5970 */
+    --navy-300: 214 17% 66.3%;  /* #9AA7B8 */
+    --navy-200: 216 22% 86.9%;  /* #D6DCE5 */
+    --navy-100: 215 27% 91.4%;  /* #E3E8EF */
+    --teal: 188.7 100% 28.4%;   /* #007C91 */
+    --teal-50: 188 43% 93.1%;   /* #E6F3F5 */
+    --mist: 216 26% 96.3%;      /* #F3F5F8 */
+
+    --background: 0 0% 100%;
+    --foreground: var(--navy);
+    --border: var(--navy-100);
+    --ring: var(--teal);
+    --radius: 0.75rem;
+
+    /* Layout: fixed header height (chapters start beneath it) */
+    --header-h: 72px;
+    /* Chapter rail width reserved on wide screens (the rail itself is fixed) */
+    --rail-w: 0px;
+  }
+  @media (min-width: 1024px) {
+    :root { --header-h: 84px; }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * { border-color: hsl(var(--border)); }
+
+  body {
+    @apply bg-white text-navy font-arabic;
+    font-size: 17px;
+    line-height: 1.8;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 { line-height: 1.3; }
+
+  :lang(en), .font-latin { font-family: "IBM Plex Sans", Arial, sans-serif; }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--teal));
+    outline-offset: 3px;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+}
+
+@layer components {
+  .wq-container { @apply mx-auto w-full max-w-[1200px] px-6; }
+  .wq-section { @apply py-20 lg:py-28; }
+  .wq-eyebrow { @apply text-[15px] font-semibold leading-snug text-teal; }
+  .wq-h2 { @apply text-[30px] font-semibold leading-[1.3] text-navy md:text-[36px]; }
+  .wq-lead { @apply text-[17px] leading-[1.85] text-navy-700 md:text-[19px]; }
+  .wq-card { @apply rounded-2xl border border-navy-100 bg-white shadow-wq-card; }
+  .wq-card-hover { @apply transition-[transform,border-color] duration-300 ease-wq-out hover:-translate-y-0.5 hover:border-navy-200; }
+  .wq-icon-tile { @apply inline-flex shrink-0 items-center justify-center rounded-xl bg-teal-50 text-navy transition-colors duration-300 ease-wq-out; }
+  .group:hover .wq-icon-tile { @apply bg-navy text-white; }
+  @media (hover: hover) {
+    .wq-logo-quiet {
+      filter: grayscale(1);
+      opacity: 0.7;
+      transition: filter 0.3s cubic-bezier(.16,1,.3,1), opacity 0.3s cubic-bezier(.16,1,.3,1);
+    }
+    .group:hover .wq-logo-quiet, .wq-logo-quiet:hover { filter: none; opacity: 1; }
+  }
+  .wq-btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 px-6 py-[13px] text-[16px] font-semibold leading-none transition-colors duration-200 ease-wq-out; }
+  .wq-btn-primary { @apply wq-btn border-navy bg-navy text-white hover:border-navy-700 hover:bg-navy-700; }
+  .wq-btn-secondary { @apply wq-btn border-navy bg-transparent text-navy hover:bg-mist; }
+  .wq-btn-on-dark { @apply wq-btn border-white bg-white text-navy hover:bg-mist; }
+  .wq-btn-ghost-on-dark { @apply wq-btn border-white/55 bg-transparent text-white hover:border-white; }
+  .wq-num {
+    font-family: "IBM Plex Sans", Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  /* The construction grid: 45° hairlines, the brand's "structure". Use as a background on Navy or Mist. */
+  .wq-grid-navy {
+    background-color: hsl(var(--navy));
+    background-image: url('/grid-tile-navy.svg');
+    background-size: 96px 96px;
+  }
+}
+
+/* Screen-reader-only utility (also used by the skip link) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+.focus\:not-sr-only:focus { position: static; width: auto; height: auto; padding: inherit; margin: inherit; overflow: visible; clip: auto; white-space: normal; }
+
+/* Reduced motion: nothing moves; every scene shows its complete final frame (components also check useReduced). */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
