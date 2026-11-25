@@ -1,0 +1,106 @@
+/* Shell (header, chapter rail, scroll cue): the few things Tailwind utilities cannot express.
+   Brand colours only: Navy, Teal, Mist, White. Easing is the brand ease-out. */
+
+/* ---- Chapter rail -------------------------------------------------------------------------- */
+/* Ink follows the active chapter's surface: Navy on light chapters, White on dark ones. */
+.shell-rail { --shell-rail-ink: 11 31 58; }
+.shell-rail[data-tone='dark'] { --shell-rail-ink: 255 255 255; }
+
+.shell-rail__link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* the dot sits at the end edge; the label extends toward the page */
+  gap: 12px;
+  min-height: 44px;
+  min-width: 32px;
+  padding-inline: 6px;
+  text-decoration: none;
+  color: rgb(var(--shell-rail-ink));
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shell-rail__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgb(var(--shell-rail-ink) / 0.35);
+  transition:
+    width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shell-rail__link:hover .shell-rail__dot { background: rgb(var(--shell-rail-ink) / 0.6); }
+.shell-rail__link[aria-current='true'] .shell-rail__dot {
+  width: 18px; /* 1.8× long pill */
+  background: rgb(var(--shell-rail-ink));
+}
+
+.shell-rail__label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shell-rail__link[aria-current='true'] .shell-rail__label,
+.shell-rail__link:hover .shell-rail__label,
+.shell-rail__link:focus-visible .shell-rail__label {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Scroll cue ---------------------------------------------------------------------------- */
+.shell-cue {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 14px;
+  z-index: 3;
+  width: max-content;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shell-cue[data-visible='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.shell-cue__line {
+  position: relative;
+  width: 1px;
+  height: 40px;
+  overflow: hidden;
+  background: hsl(var(--teal) / 0.22);
+}
+.shell-cue__fill {
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--teal));
+  transform-origin: top;
+  animation: shell-cue-draw 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+/* Draws top → bottom, rests, then slips out through the bottom and starts again. */
+@keyframes shell-cue-draw {
+  0% { transform: scaleY(0); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: top; }
+  70% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Static and fully drawn (the global reduced-motion rule would otherwise park it on the last keyframe). */
+  .shell-cue__fill { animation: none; transform: none; }
+}

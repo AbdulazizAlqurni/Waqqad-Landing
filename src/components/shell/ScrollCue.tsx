@@ -1,6 +1,57 @@
-/** PLACEHOLDER (Shell agent): a quiet "مرّر لتقرأ القصة" cue at the hero's bottom edge that fades once the visitor scrolls. */
-export const ScrollCue = ({ targetId }: { targetId: string }) => (
-  <a href={`#${targetId}`} className="absolute bottom-6 start-1/2 z-[2] -translate-x-1/2 text-[14px] font-medium text-navy-500 rtl:translate-x-1/2">
-    مرّر لتقرأ القصة
-  </a>
-);
+import { useEffect, useState } from 'react';
+import './shell.css';
+
+/** The approved hero entrance lasts about 2.5 s; the cue waits for it. */
+const APPEAR_AFTER_MS = 2600;
+/** Past this scroll depth the cue has done its job. */
+const FADE_AFTER_PX = 80;
+
+/**
+ * "مرّر لتقرأ القصة": a quiet invitation at the hero's bottom centre, an anchor to the first chapter.
+ * It appears once the hero entrance has played, and fades (and stops taking clicks or focus) as soon as the
+ * visitor scrolls. The 40 px Teal line below the text draws top-to-bottom and loops; under reduced motion it
+ * is static and fully drawn (shell.css).
+ */
+export const ScrollCue = ({ targetId }: { targetId: string }) => {
+  const [ready, setReady] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), APPEAR_AFTER_MS);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > FADE_AFTER_PX);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const visible = ready && !scrolled;
+
+  return (
+    <a
+      href={`#${targetId}`}
+      className="shell-cue"
+      data-visible={visible ? 'true' : 'false'}
+      aria-hidden={visible ? undefined : true}
+      tabIndex={visible ? 0 : -1}
+    >
+      <span className="text-[14px] font-medium leading-none text-navy-500">مرّر لتقرأ القصة</span>
+      <span className="shell-cue__line" aria-hidden="true">
+        <span className="shell-cue__fill" />
+      </span>
+    </a>
+  );
+};
