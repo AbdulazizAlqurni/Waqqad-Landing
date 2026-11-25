@@ -1,0 +1,22 @@
+/* Chapter 4 · systems. Only the pinned gallery needs CSS that Tailwind cannot express cleanly. */
+
+/* The track is the only element that moves: translateX, scrubbed by scroll. */
+.ch-systems-track {
+  will-change: transform;
+  /* The first card lines up with the container's start edge: the same gutter as .wq-container (1200 max, 24px padding). */
+  padding-inline-start: max(24px, calc((100% - 1152px) / 2));
+}
+
+/* The progress rule under the track fills from the start edge. */
+.ch-systems-rule-fill {
+  transform-origin: right center;
+}
+
+/* Compact header inside the pinned frame (the shared ChapterHeader is 40px / 19px on desktop; here 32px / 17px). */
+.ch-systems-header h2 {
+  font-size: 32px;
+}
+.ch-systems-header h2 + p {
+  font-size: 17px;
+  margin-top: 12px;
+}
